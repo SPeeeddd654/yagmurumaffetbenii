@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Güzelim, beni affeder misin?</title>
+<style>
+body {
+    background-color: #ffb6c1;
+    font-family: 'Trebuchet MS', sans-serif;
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+h1 {
+    font-size: 35px;
+    margin-bottom: 50px;
+    text-shadow: 0 0 12px #ff69b4, 0 0 22px #ff1493;
+    line-height: 1.4;
+    transition: all 0.5s;
+}
+
+.button-container {
+    display: flex;
+    gap: 30px;
+}
+
+.btn {
+    padding: 15px 30px;
+    font-size: 22px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.3s;
+    position: relative;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #ff69b4;
+}
+
+#yesBtn {
+    background: #ff69b4;
+    color: #fff;
+    box-shadow: 0 0 12px #ff1493;
+}
+
+#noBtn {
+    background: #999;
+    color: #fff;
+    box-shadow: 0 0 12px #666;
+}
+
+.confetti, .heart {
+    position: fixed;
+    pointer-events: none;
+}
+
+.confetti {
+    width: 12px;
+    height: 12px;
+    background-color: #ff69b4;
+    top: -10px;
+    border-radius: 50%;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.heart {
+    font-size: 26px;
+    animation: floatUp linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh) scale(0.8); }
+    to { transform: translateY(-10vh) scale(1.3); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<h1 id="question">Güzelim... Beni affetmek ister misin? 💖</h1>
+
+<div class="button-container">
+    <button class="btn" id="yesBtn">Evet</button>
+    <button class="btn" id="noBtn">Hayır</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const question = document.getElementById("question");
+
+// Hayır mesajları (tekrar yok)
+const noMessages = [
+    "N’olur beni yalnız bırakma, ben sensiz yapamıyorum 😭",
+    "Sadece bir şans daha ver, kalbim sana ait 💌",
+    "Gel, yanımda ol, sensiz nefes alamıyorum 💖",
+    "Lütfen, bu garibanı affet, seni kaybetmek istemiyorum 💞",
+    "Yanımda ol, lütfen… kalbim sana muhtaç 😭",
+    "Sadece senin için varım, n’olur hayır deme 💌",
+    "Seni seviyorum ve sana yalvarıyorum 💕",
+    "Gel, yanımda ol, ben senin gariban eşşeğinim 😢",
+    "Kalbim sana ait, sadece seninle huzur buluyorum 💘",
+    "N’olur beni affet, sensiz ben eksik biriyim 💌",
+    "Sana olan sevgim sonsuz, lütfen yanımda ol 💖",
+    "Ben gariban eşşeğin, n’olur hayır deme 😭",
+    "Sana yalvarıyorum, kalbim sadece senin için atıyor 💌",
+    "Bir tek dileğim var: Seninle olabilmek 💞"
+];
+
+let noStep = 0;
+let escapeMode = false;
+let escapeCount = 0;
+
+noBtn.addEventListener("mousedown", () => {
+    if(!escapeMode){
+        if(noStep < noMessages.length){
+            question.style.opacity = 0;
+            setTimeout(() => {
+                question.innerHTML = noMessages[noStep];
+                question.style.opacity = 1;
+                noStep++;
+            }, 200);
+        } else {
+            // Mesajlar bitti, son mesaj ve kaçış modu başlasın
+            question.style.opacity = 0;
+            setTimeout(() => {
+                question.innerHTML = "NOLUR AFFET EŞŞEĞİNİ, O SENSİZ YAŞAYAMIYORRRR Aİİİ Aİİİ 😭💖💌";
+                question.style.opacity = 1;
+                escapeMode = true;
+            }, 200);
+        }
+    } else {
+        // Kaçış modu
+        const x = Math.random() * (window.innerWidth - 150);
+        const y = Math.random() * (window.innerHeight - 150);
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+        escapeCount++;
+        if(escapeCount >= 10){
+            question.style.opacity = 0;
+            setTimeout(() => {
+                question.innerHTML = "Hayır tuşu bile barışmamızı istiyor! Affet işte be güzelimmmm 😍💖";
+                question.style.opacity = 1;
+            }, 200);
+        }
+    }
+});
+
+// Evet tuşu
+yesBtn.addEventListener("click", () => {
+    question.style.opacity = 0;
+    setTimeout(() => {
+        question.innerHTML = `
+            PRENSESSSİMMM GÜZELİMMM 😍💖✨<br>
+            Seni çok seviyorum! 💕💚🌸💘<br>
+            Kalbim sadece senin için atıyor 💓<br>
+            Her saniye, her nefeste senin adını fısıldıyorum 💌<br>
+            Hayatımın anlamı sensin 🌟💖
+        `;
+        question.style.opacity = 1;
+        createConfetti();
+        createHearts();
+        createExtraHearts();
+    }, 200);
+});
+
+// Efektler
+function createConfetti(){
+    for(let i=0;i<250;i++){
+        const konf=document.createElement("div");
+        konf.classList.add("confetti");
+        konf.style.left=Math.random()*window.innerWidth+"px";
+        konf.style.backgroundColor=Math.random()>0.5?"#ff69b4":"#ffc0cb";
+        konf.style.animationDuration=(2+Math.random()*3)+"s";
+        konf.style.width=(8+Math.random()*8)+"px";
+        konf.style.height=(8+Math.random()*8)+"px";
+        document.body.appendChild(konf);
+        setTimeout(()=>konf.remove(),5000);
+    }
+}
+
+function createHearts(){
+    const emojis=["💖","💚","💘","💞","💕"];
+    for(let i=0;i<40;i++){
+        const h=document.createElement("div");
+        h.classList.add("heart");
+        h.style.left=Math.random()*window.innerWidth+"px";
+        h.style.animationDuration=(3+Math.random()*3)+"s";
+        h.style.fontSize=(20+Math.random()*24)+"px";
+        h.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+    }
+}
+
+function createExtraHearts(){
+    const emojis=["💖","💚","💘","💞","💕","💝","💟"];
+    for(let i=0;i<60;i++){
+        const h=document.createElement("div");
+        h.classList.add("heart");
+        h.style.left=Math.random()*window.innerWidth+"px";
+        h.style.animationDuration=(3+Math.random()*5)+"s";
+        h.style.fontSize=(18+Math.random()*28)+"px";
+        h.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),8000);
+    }
+}
+</script>
+
+</body>
+</html>
